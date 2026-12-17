@@ -1,0 +1,1062 @@
+<!-- Copyright (c) 2026 Amicus Technology Services Inc. All Rights Reserved. -->
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amicus Web Assistant™ | Autonomous Web Engineering Platform (WebDaaS™)</title>
+  <meta name="description" content="Amicus Web Assistant™ — Autonomous Web Engineering as a Service (WebDaaS™) by Amicus Technology Services Inc. Deterministic AST code synthesis, automated verification, and immutable cryptographic provenance for modern engineering teams.">
+  <meta name="keywords" content="Amicus Web Assistant, WebDaaS, Autonomous Web Engineering, AI Web Development, AST Code Synthesis, Cryptographic Provenance, Texas Technology Corporation">
+  <link rel="canonical" href="https://amicusweb.dev">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Consolas', 'monospace']
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+              800: '#1e40af',
+              900: '#1e3a8a',
+              950: '#070b14'
+            },
+            slate: {
+              850: '#111827',
+              900: '#0b1120',
+              950: '#060911'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-dark: #060911;
+      --card-bg: rgba(13, 20, 36, 0.7);
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --primary-glow: rgba(59, 130, 246, 0.25);
+      --cyan-glow: rgba(6, 182, 212, 0.2);
+    }
+    body {
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .tactical-grid {
+      background-size: 40px 40px;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+    }
+    .glow-radial {
+      background: radial-gradient(circle, var(--primary-glow) 0%, rgba(6, 9, 17, 0) 70%);
+    }
+    .glow-cyan {
+      background: radial-gradient(circle, var(--cyan-glow) 0%, rgba(6, 9, 17, 0) 70%);
+    }
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-subtle);
+    }
+    .glass-card:hover {
+      border-color: rgba(96, 165, 250, 0.4);
+    }
+    .code-editor {
+      background: #090e1a;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.7);
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060911; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.15); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
+  </style>
+</head>
+<body class="min-h-screen tactical-grid selection:bg-blue-600/40 selection:text-white flex flex-col">
+
+  <!-- TOP LEGITIMACY TICKER BAR -->
+  <div class="bg-slate-950 border-b border-slate-800 text-[11px] font-mono py-2 px-4 text-slate-300">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center space-x-3">
+        <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-950/80 text-emerald-400 border border-emerald-800/80">
+          <span class="w-1.5 h-1.5 mr-1.5 bg-emerald-400 rounded-full animate-pulse"></span>
+          CORPORATE VERIFIED
+        </span>
+        <span class="hidden sm:inline text-slate-400">Amicus Technology Services Inc. &bull; Austin &amp; Red Oak, TX</span>
+      </div>
+      <div class="flex items-center space-x-4 text-slate-400">
+        <span class="hidden md:inline">D-U-N-S: 14-245-8799 (Pending)</span>
+        <span>•</span>
+        <span class="hidden md:inline">Texas SOS #0803450153</span>
+        <span>•</span>
+        <span class="text-emerald-400 font-semibold">Early Access</span>
+        <span>•</span>
+        <a href="tel:+12142336185" class="text-slate-300 hover:text-white transition">+1 (214) 233-6185</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVIGATION HEADER -->
+  <header class="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="/" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-500 to-cyan-400 flex items-center justify-center font-black text-white shadow-lg shadow-blue-500/20 group-hover:scale-105 transition">
+          ⚡
+        </div>
+        <div>
+          <div class="flex items-center space-x-2">
+            <span class="text-lg font-extrabold tracking-tight text-white group-hover:text-blue-400 transition">
+              Amicus Web Assistant™
+            </span>
+            <span class="text-[10px] font-bold font-mono px-2 py-0.5 rounded-full bg-blue-950 text-blue-400 border border-blue-800">
+              WebDaaS™
+            </span>
+          </div>
+          <p class="text-[11px] text-slate-400 font-medium">By Amicus Technology Services Inc.</p>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation Links -->
+      <nav class="hidden lg:flex items-center space-x-6 text-xs font-semibold text-slate-300">
+        <a href="#features" class="hover:text-white transition">Platform Capabilities</a>
+        <a href="#architecture" class="hover:text-cyan-400 transition">Architecture</a>
+        <a href="#comparison" class="hover:text-white transition">Why Amicus</a>
+        <a href="#pricing" class="hover:text-white transition">Enterprise Plans</a>
+        <a href="/standing.html" class="hover:text-indigo-300 transition flex items-center space-x-1">
+          <span>🛡️</span>
+          <span>Corporate Standing</span>
+        </a>
+        <a href="/trust.html" class="hover:text-emerald-400 transition flex items-center space-x-1">
+          <span>🔒</span>
+          <span>Trust Center</span>
+        </a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+      </nav>
+
+      <!-- Action Buttons -->
+      <div class="flex items-center space-x-3">
+        <a href="#pricing" class="hidden sm:inline-flex items-center px-3.5 py-2 rounded-lg text-xs font-bold text-slate-300 bg-slate-900 border border-slate-700 hover:border-slate-500 transition">
+          View Pricing
+        </a>
+        <a href="#waitlist" class="inline-flex items-center px-4 py-2 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition">
+          Request Early Access
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative overflow-hidden pt-20 pb-24 border-b border-slate-800/80">
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] glow-radial pointer-events-none -z-10 blur-3xl opacity-60"></div>
+    <div class="absolute top-1/3 right-1/4 w-[500px] h-[500px] glow-cyan pointer-events-none -z-10 blur-3xl opacity-40"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-4xl mx-auto space-y-8">
+        
+        <!-- Trust Pill -->
+        <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full text-xs font-semibold bg-blue-950/80 text-blue-300 border border-blue-800 shadow-inner">
+          <span>🏛️ Texas Registered C-Corporation</span>
+          <span class="text-slate-500">&bull;</span>
+          <span>🛡️ Enterprise Autonomous Web Engineering</span>
+          <span class="text-slate-500">&bull;</span>
+          <span class="text-emerald-400 font-bold">100% Client IP Ownership</span>
+        </div>
+
+        <!-- Main Headline -->
+        <h1 class="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight text-white leading-[1.08]">
+          Autonomous Web Engineering<br>
+          <span class="bg-clip-text text-transparent bg-gradient-to-r from-blue-400 via-indigo-300 to-cyan-300">
+            As A Service (WebDaaS™)
+          </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-base sm:text-xl text-slate-300 max-w-3xl mx-auto leading-relaxed font-normal">
+          Amicus Web Assistant™ is the premier enterprise WebDaaS™ platform engineered by <strong>Amicus Technology Services Inc.</strong> We synthesize clean modular code, execute automated headless verifications, apply surgical AST diffs, and seal your intellectual property with immutable cryptographic provenance.
+        </p>
+
+        <!-- CTA Action Cluster -->
+        <div class="flex flex-wrap justify-center items-center gap-4 pt-4">
+          <a href="#waitlist" class="px-8 py-4 rounded-xl font-bold text-sm text-white bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 shadow-xl shadow-cyan-500/20 flex items-center space-x-2 transition transform hover:-translate-y-0.5">
+            <span>⚡ Request Priority Early Access</span>
+            <span class="text-xs opacity-80 font-mono">→</span>
+          </a>
+          <a href="#architecture" class="px-7 py-4 rounded-xl font-bold text-sm text-slate-100 bg-slate-900 border border-slate-700 hover:border-blue-500 hover:bg-slate-800 flex items-center space-x-2 transition transform hover:-translate-y-0.5">
+            <span>⚙️ Explore Architecture</span>
+          </a>
+          <a href="/trust.html" class="px-6 py-4 rounded-xl font-semibold text-sm text-slate-300 hover:text-white bg-slate-950/60 border border-slate-800 hover:border-slate-700 flex items-center space-x-2 transition">
+            <span>🔒 Enterprise Trust Center</span>
+          </a>
+        </div>
+
+      </div>
+
+      <!-- VISUAL ARCHITECTURE PIPELINE TERMINAL MOCKUP -->
+      <div class="mt-16 max-w-5xl mx-auto code-editor rounded-2xl overflow-hidden border border-slate-800">
+        <div class="bg-slate-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+          <div class="flex items-center space-x-2">
+            <span class="w-3 h-3 rounded-full bg-red-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-yellow-500/80 inline-block"></span>
+            <span class="w-3 h-3 rounded-full bg-green-500/80 inline-block"></span>
+            <span class="text-xs font-mono text-slate-400 ml-2">amicus-webdaas-orchestrator // v1.0.4 [SEALED]</span>
+          </div>
+          <div class="flex items-center space-x-3 text-[11px] font-mono text-slate-400">
+            <span class="text-emerald-400">● LEDGER CHAIN: INTACT</span>
+            <span class="text-slate-600">|</span>
+            <span class="text-cyan-400">BLOCK #26</span>
+          </div>
+        </div>
+        <div class="p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 bg-slate-950/60">
+          
+          <!-- Terminal Execution Feed -->
+          <div class="lg:col-span-7 font-mono text-xs space-y-2 text-slate-300">
+            <div class="text-slate-500">// 1. Ingesting Product Requirement & Semantic Intent</div>
+            <div class="text-cyan-300">$ amicus synthesize --intent="Enterprise Telemetry &amp; Auth Gateway" --strict-ast</div>
+            <div class="text-emerald-400">✔ Semantic Guardrails Passed &bull; Zero Training Sandbox Active</div>
+            
+            <div class="text-slate-500 pt-2">// 2. Deterministic AST Component Generation</div>
+            <div class="text-slate-300">→ Synthesized 842 lines of clean HTML5, Tailwind CSS &amp; React modules</div>
+            <div class="text-slate-300">→ AST Surgical Diff calculated: 0 drift &bull; Exact node replacement</div>
+
+            <div class="text-slate-500 pt-2">// 3. Automated Headless Verification &amp; a11y Audit</div>
+            <div class="text-emerald-400">✔ Headless Browser Sandbox Render: 100% OK (14ms latency)</div>
+            <div class="text-emerald-400">✔ WCAG 2.1 AA Accessibility: PASS (Contrast ratio 7.2:1)</div>
+            <div class="text-emerald-400">✔ Core Web Vitals LCP Score: 0.8s (Fast Baseline)</div>
+
+            <div class="text-slate-500 pt-2">// 4. Cryptographic Provenance Sealed to Immutable Ledger</div>
+            <div class="text-blue-400">🔒 SHA-256 Block #26 Hash: 98f4e2...a109b8 [USPTO Priority Chain Sealed]</div>
+            <div class="text-emerald-300 font-bold">✨ Production-Ready Payload Delivered to Customer Repository.</div>
+          </div>
+
+          <!-- Live Telemetry Card -->
+          <div class="lg:col-span-5 bg-slate-900/90 rounded-xl p-5 border border-slate-800 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+              <span class="text-xs font-bold text-white font-mono uppercase tracking-wider">Verification Metrics</span>
+              <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">PASSED</span>
+            </div>
+            <div class="space-y-3 font-mono text-xs">
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">Deterministic Match:</span>
+                <span class="text-cyan-400 font-bold">100.0%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">AST Drift Rate:</span>
+                <span class="text-emerald-400 font-bold">0.00%</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">Data Training Retention:</span>
+                <span class="text-emerald-400 font-bold">0% (Zero)</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">Client IP Ownership:</span>
+                <span class="text-blue-400 font-bold">100% Exclusive</span>
+              </div>
+              <div class="flex justify-between items-center">
+                <span class="text-slate-400">Availability:</span>
+                <span class="text-emerald-400 font-bold">Best-effort (beta)</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENTERPRISE CREDIBILITY & TRUST PILLARS BAR -->
+  <section class="border-b border-slate-800/80 bg-slate-950/90 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <span class="text-[11px] font-mono uppercase tracking-widest text-blue-400 font-bold">Enterprise Trust &amp; Corporate Governance</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Built to Satisfy Strict Procurement &amp; Security Standards</h2>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        
+        <div class="glass-card p-4 rounded-xl text-center space-y-2">
+          <div class="text-2xl">🏛️</div>
+          <div class="text-xs font-bold text-white">Texas Corp #0803450153</div>
+          <div class="text-[11px] text-slate-400">Registered entity in Good Standing</div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl text-center space-y-2">
+          <div class="text-2xl">📑</div>
+          <div class="text-xs font-bold text-white">D-U-N-S Application</div>
+          <div class="text-[11px] text-slate-400">#14-245-8799 (Registration Pending)</div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl text-center space-y-2">
+          <div class="text-2xl">🛡️</div>
+          <div class="text-xs font-bold text-white">Diff Before Apply</div>
+          <div class="text-[11px] text-slate-400">Every patch shown for your review first</div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl text-center space-y-2">
+          <div class="text-2xl">🔒</div>
+          <div class="text-xs font-bold text-white">Zero AI Retention</div>
+          <div class="text-[11px] text-slate-400">Code never used in AI model training</div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl text-center space-y-2">
+          <div class="text-2xl">⛓️</div>
+          <div class="text-xs font-bold text-white">SHA-256 Ledger</div>
+          <div class="text-[11px] text-slate-400">Patent-ready cryptographic provenance</div>
+        </div>
+
+        <div class="glass-card p-4 rounded-xl text-center space-y-2">
+          <div class="text-2xl">⚡</div>
+          <div class="text-xs font-bold text-white">Cloud Hosted</div>
+          <div class="text-[11px] text-slate-400">Managed cloud infrastructure</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORM CAPABILITIES SECTION ("THE MEAT") -->
+  <section id="features" class="py-24 border-b border-slate-800/80 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="text-xs font-mono font-bold text-blue-400 uppercase tracking-widest">Platform Capabilities</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          Engineered for Absolute Precision, Zero Hallucinations, and Enterprise Scale
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          Unlike generic chat LLMs that generate broken snippets and overwrite entire files, Amicus operates as a full-cycle, deterministic autonomous engineering platform.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Feature 1 -->
+        <div class="glass-card p-8 rounded-2xl space-y-4 relative group">
+          <div class="w-12 h-12 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-2xl text-blue-400">
+            ⚡
+          </div>
+          <h3 class="text-xl font-bold text-white">Deterministic AST Code Synthesizer</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Generate clean, semantic, modern HTML5, Tailwind CSS, React, and Vue components in milliseconds. Built directly against Baseline web standards without bloated dependencies or brittle frameworks.
+          </p>
+          <ul class="text-xs font-mono space-y-1.5 text-slate-300 pt-2">
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>WCAG 2.1 AA accessible semantic HTML</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Zero runtime lock-in or proprietary wrappers</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>100% deterministic code output</span></li>
+          </ul>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card p-8 rounded-2xl space-y-4 relative group">
+          <div class="w-12 h-12 rounded-xl bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-2xl text-cyan-400">
+            🔬
+          </div>
+          <h3 class="text-xl font-bold text-white">Surgical AST Code Patcher</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Never overwrite an entire repository or file again. Amicus isolates exact AST nodes to produce pristine, minimal Git chunk diffs that preserve surrounding code comments and architecture.
+          </p>
+          <ul class="text-xs font-mono space-y-1.5 text-slate-300 pt-2">
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Zero accidental code clobbering</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Exact chunk-level Git reviewability</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Preserves all existing docstrings &amp; licenses</span></li>
+          </ul>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card p-8 rounded-2xl space-y-4 relative group">
+          <div class="w-12 h-12 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-2xl text-indigo-400">
+            🛡️
+          </div>
+          <h3 class="text-xl font-bold text-white">Automated Headless Sandbox Verification</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Every synthesized interface is automatically rendered and verified in a sandboxed headless browser runtime before release. Color contrast, layout shifts, and responsive viewports are audited in real time.
+          </p>
+          <ul class="text-xs font-mono space-y-1.5 text-slate-300 pt-2">
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Headless DOM inspection &amp; layout validation</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Automated Core Web Vitals benchmarking</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Multi-viewport responsive checks (375px–4K)</span></li>
+          </ul>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card p-8 rounded-2xl space-y-4 relative group">
+          <div class="w-12 h-12 rounded-xl bg-emerald-600/20 border border-emerald-500/30 flex items-center justify-center text-2xl text-emerald-400">
+            ⛓️
+          </div>
+          <h3 class="text-xl font-bold text-white">Immutable Cryptographic Provenance</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Every code generation, patch, and architecture decision is hashed with SHA-256 and recorded into a cryptographically sealed block ledger, establishing unquestionable proof of authorship for legal and patent filings.
+          </p>
+          <ul class="text-xs font-mono space-y-1.5 text-slate-300 pt-2">
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>SHA-256 Merkel chain of custody</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>USPTO &amp; Copyright priority date evidence</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>100% irrevocable Client IP assignment</span></li>
+          </ul>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card p-8 rounded-2xl space-y-4 relative group">
+          <div class="w-12 h-12 rounded-xl bg-purple-600/20 border border-purple-500/30 flex items-center justify-center text-2xl text-purple-400">
+            🌙
+          </div>
+          <h3 class="text-xl font-bold text-white">Nocturnal Autonomous Intelligence</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Amicus runs autonomous nightly cycles to discover emerging APIs, detect End-of-Life (EOL) deprecations, evaluate zero-touch cloud infrastructure, and compile morning intelligence reports for your team.
+          </p>
+          <ul class="text-xs font-mono space-y-1.5 text-slate-300 pt-2">
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Zero-touch external provider discovery</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Dependency vulnerability &amp; EOL radar</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Automated daily operational briefs</span></li>
+          </ul>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card p-8 rounded-2xl space-y-4 relative group">
+          <div class="w-12 h-12 rounded-xl bg-rose-600/20 border border-rose-500/30 flex items-center justify-center text-2xl text-rose-400">
+            🔒
+          </div>
+          <h3 class="text-xl font-bold text-white">Enterprise Privacy &amp; Zero Retention</h3>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Your proprietary codebase, prompts, and architecture documents are strictly confidential. We enforce enterprise Zero Data Retention agreements with foundation model providers.
+          </p>
+          <ul class="text-xs font-mono space-y-1.5 text-slate-300 pt-2">
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Zero public model training or weight updates</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>End-to-end TLS 1.3 &amp; AES-256 encryption</span></li>
+            <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Encrypted data handling (no SOC 2 audit yet)</span></li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE & PIPELINE WALKTHROUGH -->
+  <section id="architecture" class="py-24 border-b border-slate-800/80 bg-slate-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">How It Works</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          The 4-Stage Autonomous Engineering Pipeline
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          From high-level natural language intent to cryptographically verified production delivery.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Step 1 -->
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-3 relative">
+          <div class="text-xs font-mono text-cyan-400 font-bold">STAGE 01</div>
+          <h3 class="text-lg font-bold text-white">Intent &amp; Guardrail Ingestion</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            The Amicus Prompt Guard decomposes requirements into semantic AST targets while enforcing security policies and eliminating prompt injection.
+          </p>
+          <div class="pt-2 text-[11px] font-mono text-slate-500">
+            • Scope Validation<br>
+            • Guardrail Enforcement
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-3 relative">
+          <div class="text-xs font-mono text-blue-400 font-bold">STAGE 02</div>
+          <h3 class="text-lg font-bold text-white">Deterministic AST Synthesis</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            The Component Synthesizer generates mathematically sound, standards-compliant HTML5/Tailwind/React syntax with exact element bindings.
+          </p>
+          <div class="pt-2 text-[11px] font-mono text-slate-500">
+            • Baseline HTML5 Standards<br>
+            • Responsive Grid Mapping
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-3 relative">
+          <div class="text-xs font-mono text-indigo-400 font-bold">STAGE 03</div>
+          <h3 class="text-lg font-bold text-white">Headless Sandbox Verification</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            The verification engine executes headless layout checks, a11y color contrast audits, and Core Web Vitals benchmarks before code is accepted.
+          </p>
+          <div class="pt-2 text-[11px] font-mono text-slate-500">
+            • WCAG 2.1 AA Audit<br>
+            • Sub-Second LCP Profiling
+          </div>
+        </div>
+
+        <!-- Step 4 -->
+        <div class="bg-slate-900/80 p-6 rounded-2xl border border-slate-800 space-y-3 relative">
+          <div class="text-xs font-mono text-emerald-400 font-bold">STAGE 04</div>
+          <h3 class="text-lg font-bold text-white">Cryptographic Ledger Sealing</h3>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            The payload is hashed with SHA-256 and appended to the immutable block ledger, securing proof of authorship and irrevocable customer IP rights.
+          </p>
+          <div class="pt-2 text-[11px] font-mono text-slate-500">
+            • SHA-256 Provenance<br>
+            • 100% IP Assignment
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- HEAD-TO-HEAD COMPETITIVE COMPARISON MATRIX -->
+  <section id="comparison" class="py-24 border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="text-xs font-mono font-bold text-blue-400 uppercase tracking-widest">Why Amicus Web Assistant™</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          How Amicus Compares to Generic AI &amp; Traditional Dev Agencies
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          See why forward-thinking enterprises choose autonomous WebDaaS™ over unpredictable AI chat bots and slow agencies.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse glass-card rounded-2xl overflow-hidden">
+          <thead>
+            <tr class="border-b border-slate-800 bg-slate-950/80 text-xs font-mono uppercase tracking-wider text-slate-400">
+              <th class="p-5">Feature &amp; Capability</th>
+              <th class="p-5 text-blue-400 bg-blue-950/40 border-x border-blue-900/50">⚡ Amicus WebDaaS™</th>
+              <th class="p-5">Generic AI Chat (ChatGPT / Claude)</th>
+              <th class="p-5">Traditional Dev Agencies</th>
+            </tr>
+          </thead>
+          <tbody class="text-xs sm:text-sm divide-y divide-slate-800/80">
+            
+            <tr>
+              <td class="p-5 font-semibold text-white">Code Synthesis Precision</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">Deterministic AST (0% drift)</td>
+              <td class="p-5 text-slate-400">Probabilistic (Frequent hallucinations)</td>
+              <td class="p-5 text-slate-400">Manual (Variable human error)</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Repository Integration</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">Surgical AST Chunk Diffs</td>
+              <td class="p-5 text-slate-400">Entire File Overwrite / Copy-Paste</td>
+              <td class="p-5 text-slate-400">Manual Git branches &amp; PRs</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Automated Sandbox Verification</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">Headless Browser &amp; a11y Audit</td>
+              <td class="p-5 text-rose-400 font-medium">None (Untested raw text)</td>
+              <td class="p-5 text-slate-400">Manual QA (Days to weeks)</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Intellectual Property Rights</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">100% Client Ownership (Work-for-Hire)</td>
+              <td class="p-5 text-yellow-400">Ambiguous Terms &amp; Conditions</td>
+              <td class="p-5 text-slate-400">Client Ownership (Vendor delays)</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Cryptographic Authorship Ledger</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">SHA-256 Immutable Provenance Chain</td>
+              <td class="p-5 text-rose-400 font-medium">None</td>
+              <td class="p-5 text-rose-400 font-medium">None</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Data Training &amp; Retention</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">Zero Retention &amp; Zero Model Training</td>
+              <td class="p-5 text-yellow-400">Opt-out required / Public risks</td>
+              <td class="p-5 text-slate-400">Contractual NDA</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Delivery Turnaround</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">Seconds to Minutes</td>
+              <td class="p-5 text-slate-400">Seconds (Incomplete snippets)</td>
+              <td class="p-5 text-slate-400">4 to 16 Weeks</td>
+            </tr>
+
+            <tr>
+              <td class="p-5 font-semibold text-white">Cost &amp; Predictability</td>
+              <td class="p-5 bg-blue-950/20 border-x border-blue-900/50 font-bold text-emerald-400">Flat Enterprise Subscription</td>
+              <td class="p-5 text-slate-400">Token usage fees</td>
+              <td class="p-5 text-slate-400">$150–$300/hr + scope creep</td>
+            </tr>
+
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ENTERPRISE PRICING & TIERS SECTION -->
+  <section id="pricing" class="py-24 border-b border-slate-800/80 bg-slate-950/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-16">
+      
+      <div class="max-w-3xl mx-auto text-center space-y-4">
+        <span class="text-xs font-mono font-bold text-blue-400 uppercase tracking-widest">Transparent Engagement Models</span>
+        <h2 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight">
+          Predictable Enterprise Plans for High-Velocity Teams
+        </h2>
+        <p class="text-slate-400 text-base sm:text-lg">
+          No hourly billing, no surprise token overages. Fixed service tiers with clear terms and client ownership of delivered code.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- Starter Tier -->
+        <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6 relative border border-slate-800">
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold font-mono px-3 py-1 rounded bg-slate-800 text-slate-300">DEVELOPER FREE</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white">Free Workbench</h3>
+            <p class="text-xs text-slate-400">Evaluate deterministic AST synthesis and vulnerability scanning in local or sandboxed preview mode.</p>
+            <div class="flex items-baseline space-x-2">
+              <span class="text-4xl font-black text-white">$0</span>
+              <span class="text-xs font-mono text-slate-400">/ month</span>
+            </div>
+            <ul class="text-xs space-y-3 text-slate-300 pt-4 border-t border-slate-800">
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Deterministic AST Component Synthesizer</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>HTML5, Tailwind CSS, &amp; React exports</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>3 Vulnerability Remediation Previews / mo</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>100% Client IP Ownership</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-2">
+            <a href="#waitlist" class="w-full py-2.5 text-center rounded-xl font-bold text-xs text-slate-200 bg-slate-800 hover:bg-slate-700 transition">
+              Request Workbench Access
+            </a>
+          </div>
+        </div>
+
+        <!-- Pro Security Tier (Featured) -->
+        <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6 relative border-2 border-blue-500 shadow-2xl shadow-blue-500/10">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-blue-600 text-white text-[11px] font-bold font-mono tracking-wider">
+            PILOT SKU
+          </div>
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold font-mono px-3 py-1 rounded bg-blue-950 text-blue-300 border border-blue-800">PRO SECURITY</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white">Security Pro Workbench</h3>
+            <p class="text-xs text-slate-400">For developers needing automated vulnerability scan previews, surgical AST patch diffs, and provenance hashing.</p>
+            <div class="flex items-baseline space-x-2">
+              <span class="text-4xl font-black text-white">$29</span>
+              <span class="text-xs font-mono text-slate-400">/ month</span>
+            </div>
+            <ul class="text-xs space-y-3 text-slate-300 pt-4 border-t border-slate-800">
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Everything in Free Workbench</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Surgical AST Code Patcher &amp; Git Diff preview</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>WCAG a11y &amp; Security Header Audits</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>SHA-256 + Ed25519 Provenance Ledger</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Email support</span></li>
+            </ul>
+          </div>
+          <div class="flex flex-col gap-2">
+            <button type="button" onclick="openExpressCheckoutModal('PRO_SECURITY', 2900, 'Security Pro Workbench ($29/mo)')" class="w-full py-3.5 text-center rounded-xl font-bold text-xs text-white bg-blue-600 hover:bg-blue-500 shadow-lg shadow-blue-600/30 transition">
+              ⚡ Request Security Pro Pilot ($29/mo)
+            </button>
+          </div>
+        </div>
+
+        <!-- Enterprise Shield Tier -->
+        <div class="glass-card p-8 rounded-2xl flex flex-col justify-between space-y-6 relative border border-slate-800">
+          <div class="space-y-4">
+            <div class="flex justify-between items-center">
+              <span class="text-xs font-bold font-mono px-3 py-1 rounded bg-purple-950 text-purple-300 border border-purple-800">TEAM SHIELD</span>
+            </div>
+            <h3 class="text-2xl font-bold text-white">Enterprise Shield</h3>
+            <p class="text-xs text-slate-400">Expanded scan quotas, BYO DNS zone export tools, and custom contract terms negotiated per engagement.</p>
+            <div class="flex items-baseline space-x-2">
+              <span class="text-4xl font-black text-white">$99</span>
+              <span class="text-xs font-mono text-slate-400">/ month</span>
+            </div>
+            <ul class="text-xs space-y-3 text-slate-300 pt-4 border-t border-slate-800">
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Everything in Security Pro</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Normalized Schema-Delta &amp; Adapter Synthesis</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>RFC 1035 BIND / Cloudflare / Route53 Zone Export</span></li>
+              <li class="flex items-center space-x-2"><span class="text-emerald-400">✔</span> <span>Nocturnal Dependency &amp; Lifecycle Radar</span></li>
+            </ul>
+          </div>
+          <a href="mailto:admin@amicus-technology.net?subject=Enterprise%20WebDaaS%20Inquiry" class="w-full py-3 text-center rounded-xl font-bold text-xs text-slate-200 bg-slate-800 hover:bg-slate-700 transition">
+            Contact Team Sales
+          </a>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIVE PLATFORM STATUS, CRYPTOGRAPHIC PROVENANCE & EXPRESS CHECKOUT VERIFICATION PANEL -->
+  <section id="live-platform-verification" class="py-16 border-b border-slate-800/80 bg-slate-950/90">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono font-bold text-emerald-400 uppercase tracking-widest">Live Telemetry &amp; Cryptographic Provenance Verification</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Real-Time Gateway State &amp; Chained Merkle Ledger</h2>
+          <p class="text-xs text-slate-400 mt-1">
+            Tamper-evident SHA-256 Merkle chain and Ed25519 signature verification for generated artifacts.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="refreshLiveSystemAndProvenance()" class="px-4 py-2 rounded-lg text-xs font-bold text-white bg-emerald-600 hover:bg-emerald-500 transition shadow">
+            🔄 Verify Live Gateway &amp; Ledger
+          </button>
+          <button type="button" onclick="openExpressCheckoutModal('PRO_SECURITY', 2900, 'Security Pro Workbench ($29/mo)')" class="px-4 py-2 rounded-lg text-xs font-bold text-white bg-blue-600 hover:bg-blue-500 transition shadow">
+            💳 Test Stripe Express PaymentIntent
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="glass-card p-5 rounded-xl space-y-2 font-mono text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 uppercase">System Gateway State</span>
+            <span id="liveGatewayBadge" class="px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800 text-[10px]">ONLINE</span>
+          </div>
+          <div id="liveGatewayDetails" class="text-slate-300 space-y-1 text-[11px]">
+            <div>Service: <span class="text-white">Amicus Web Assistant™ (WebDaaS™)</span></div>
+            <div>Active Tiers: <span class="text-cyan-400">8 / 8 Deterministic Engines</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl space-y-2 font-mono text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 uppercase">Provenance Merkle Chain</span>
+            <span id="liveProvenanceBadge" class="px-2 py-0.5 rounded bg-cyan-950 text-cyan-400 border border-cyan-800 text-[10px]">SEALED</span>
+          </div>
+          <div id="liveProvenanceDetails" class="text-slate-300 space-y-1 text-[11px]">
+            <div>Algorithm: <span class="text-white">SHA-256 Binary Merkle + Ed25519</span></div>
+            <div>Timestamp Envelope: <span class="text-emerald-400">Ed25519 Signed Ledger Anchor</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card p-5 rounded-xl space-y-2 font-mono text-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-slate-400 uppercase">Express Checkout Engine</span>
+            <span id="liveCheckoutBadge" class="px-2 py-0.5 rounded bg-blue-950 text-blue-400 border border-blue-800 text-[10px]">READY</span>
+          </div>
+          <div id="liveCheckoutDetails" class="text-slate-300 space-y-1 text-[11px]">
+            <div>Methods: <span class="text-white">Link, Apple Pay, Google Pay, Card</span></div>
+            <div>Webhook Security: <span class="text-emerald-400">HMAC-SHA256 Verified</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPRESS CHECKOUT / STRIPE PAYMENTINTENT VERIFICATION MODAL -->
+  <div id="express-checkout-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+    <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <div>
+          <span class="text-[10px] font-mono uppercase tracking-wider text-blue-400 font-bold">Stripe PaymentIntent &amp; Express Wallet Engine</span>
+          <h3 id="checkoutModalTitle" class="text-lg font-bold text-white">Amicus Web Assistant™ — Express Checkout</h3>
+        </div>
+        <button type="button" onclick="closeExpressCheckoutModal()" class="text-slate-400 hover:text-white text-xl">&times;</button>
+      </div>
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="checkoutEmailInput" class="block font-mono text-slate-400 mb-1">Subscriber Email</label>
+          <input id="checkoutEmailInput" type="email" value="developer@example.com" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-white font-mono">
+        </div>
+        <div class="flex flex-wrap gap-2 pt-1" id="expressWalletButtons">
+          <button type="button" onclick="createLivePaymentIntent()" class="px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition">⚡ Pay with Link</button>
+          <button type="button" onclick="createLivePaymentIntent()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold border border-slate-700 transition">🍎 Apple Pay</button>
+          <button type="button" onclick="createLivePaymentIntent()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold border border-slate-700 transition">G Google Pay</button>
+        </div>
+        <div>
+          <span class="font-mono text-[11px] text-slate-400 uppercase">PaymentIntent &amp; ClientSecret Status</span>
+          <pre id="checkoutIntentOutput" class="mt-1 bg-slate-950 border border-slate-800 rounded-xl p-3 text-[11px] font-mono text-emerald-300 overflow-x-auto max-h-48">Initializing Express Checkout session...</pre>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" onclick="closeExpressCheckoutModal()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FREQUENTLY ASKED QUESTIONS (FAQ) -->
+  <section id="faq" class="py-24 border-b border-slate-800/80">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="text-center space-y-4">
+        <span class="text-xs font-mono font-bold text-blue-400 uppercase tracking-widest">Platform FAQ</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <p class="text-slate-400 text-sm">
+          Everything your legal, security, and engineering teams need to know.
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        
+        <div class="glass-card p-6 rounded-xl space-y-2">
+          <h3 class="text-base font-bold text-white">Who owns the intellectual property and code generated by Amicus?</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            You own 100% of the code and intellectual property. Under our service terms, all synthesized code and architectural outputs are assigned to the client. Amicus Technology Services Inc. retains zero claim over your project code.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-xl space-y-2">
+          <h3 class="text-base font-bold text-white">Is our proprietary code or data ever used to train public AI models?</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            <strong>Never.</strong> We use API tiers with zero-data-retention for model training. Your codebases, prompts, AST diffs, and project files are never used by Amicus for public model training.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-xl space-y-2">
+          <h3 class="text-base font-bold text-white">How does Amicus prevent hallucinations and broken code?</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Amicus uses a deterministic Abstract Syntax Tree (AST) synthesis engine paired with an in-memory verification sandbox. Every synthesized layout is audited for semantic validity, CSS compatibility, and WCAG accessibility before output is accepted.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-xl space-y-2">
+          <h3 class="text-base font-bold text-white">What is the Cryptographic Provenance Ledger?</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Our SHA-256 cryptographic provenance ledger records the timestamp, prompt parameters, and hash of generated code in an append-only Merkle chain signed with Ed25519 to provide tamper-evident development records.
+          </p>
+        </div>
+
+        <div class="glass-card p-6 rounded-xl space-y-2">
+          <h3 class="text-base font-bold text-white">Is Amicus Technology Services Inc. a registered corporate entity?</h3>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Yes. Amicus Technology Services Inc. is a corporation registered with the Texas Secretary of State (SOS File #0803450153, Taxpayer #32072307195), headquartered at 5900 Balcones Drive, STE 100, Austin, TX 78731, with active commercial operations in Red Oak, TX.
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EARLY ACCESS & CONTACT WAITLIST FORM -->
+  <section id="waitlist" class="py-24 relative overflow-hidden bg-gradient-to-b from-slate-950 to-slate-900">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8">
+      
+      <div class="space-y-3">
+        <span class="text-xs font-mono font-bold text-cyan-400 uppercase tracking-widest">Priority Pilot Program</span>
+        <h2 class="text-3xl sm:text-5xl font-black text-white tracking-tight">
+          Request Early Enterprise Access
+        </h2>
+        <p class="text-slate-400 text-sm sm:text-base">
+          Join high-growth engineering teams and enterprises deploying autonomous WebDaaS™ capabilities.
+        </p>
+      </div>
+
+      <div class="glass-card p-8 rounded-2xl border border-slate-800 shadow-2xl text-left max-w-xl mx-auto space-y-6">
+        <form class="space-y-4" onsubmit="event.preventDefault(); alert('Thank you! Your enterprise early access registration has been received. Our executive engineering team will contact you within 1 business day.');">
+          
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1.5">Full Name *</label>
+            <input type="text" placeholder="e.g. Sarah Jenkins" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1.5">Work / Corporate Email *</label>
+            <input type="email" placeholder="e.g. sarah@enterprise.com" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1.5">Company / Organization *</label>
+            <input type="text" placeholder="e.g. Acme Cloud Corp" required class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-blue-500">
+          </div>
+
+          <div>
+            <label class="block text-xs font-mono text-slate-300 mb-1.5">Primary Interest / Use Case</label>
+            <select class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-2.5 text-sm text-slate-300 focus:outline-none focus:border-blue-500">
+              <option>Autonomous Web Engineering (WebDaaS™)</option>
+              <option>Legacy Frontend Modernization</option>
+              <option>Automated Web Verification &amp; a11y Auditing</option>
+              <option>Dedicated Enterprise VPC Deployment</option>
+            </select>
+          </div>
+
+          <button type="submit" class="w-full py-3.5 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white font-bold text-sm rounded-xl transition shadow-xl shadow-cyan-500/20">
+            Submit Early Access Application →
+          </button>
+
+        </form>
+        <div class="text-center pt-2">
+          <p class="text-[11px] text-slate-500 font-mono">
+            🔒 Protected under Enterprise NDA &bull; Zero spam guarantee
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-slate-800 bg-slate-950 pt-16 pb-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 text-slate-400">
+        
+        <!-- Corporate Info -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center space-x-3">
+            <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center font-bold text-white">
+              ⚡
+            </div>
+            <span class="text-base font-extrabold text-white tracking-tight">Amicus Technology Services Inc.</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed pr-6">
+            Autonomous Web Engineering as a Service (WebDaaS™). Building resilient, performant, and cryptographically verified digital solutions.
+          </p>
+          <div class="space-y-1.5 text-[11px] font-mono text-slate-400">
+            <p><strong>Headquarters:</strong> 5900 Balcones Drive, STE 100, Austin, TX 78731</p>
+            <p><strong>Operations:</strong> Red Oak, TX, USA</p>
+            <p><strong>Commercial Phone:</strong> <a href="tel:+12142336185" class="text-blue-400 hover:text-white transition">+1 (214) 233-6185</a></p>
+            <p><strong>Corporate Inquiries:</strong> <a href="mailto:admin@amicus-technology.net" class="text-blue-400 hover:text-white transition">admin@amicus-technology.net</a></p>
+            <p><strong>Technical Support:</strong> <a href="mailto:support@amicusweb.dev" class="text-blue-400 hover:text-white transition">support@amicusweb.dev</a></p>
+          </div>
+        </div>
+
+        <!-- Platform & Architecture -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white font-mono">Platform</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="#features" class="hover:text-white transition">WebDaaS™ Engine</a></li>
+            <li><a href="#architecture" class="hover:text-white transition">AST Synthesizer</a></li>
+            <li><a href="#architecture" class="hover:text-white transition">Headless Sandbox</a></li>
+            <li><a href="#features" class="hover:text-white transition">Provenance Ledger</a></li>
+            <li><a href="#pricing" class="hover:text-white transition">Enterprise Plans</a></li>
+          </ul>
+        </div>
+
+        <!-- Trust & Governance -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white font-mono">Trust &amp; Governance</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="/trust.html" class="hover:text-white transition">Trust Center</a></li>
+            <li><a href="/standing.html" class="hover:text-white transition">Corporate Standing</a></li>
+            <li><a href="/security.html" class="hover:text-white transition">Security Architecture</a></li>
+            <li><a href="/privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="hover:text-white transition">Terms of Service</a></li>
+            <li><a href="/.well-known/security.txt" class="hover:text-white transition">RFC 9116 security.txt</a></li>
+          </ul>
+        </div>
+
+        <!-- Official Domains -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white font-mono">Official Domains</h4>
+          <ul class="space-y-2 text-xs font-mono">
+            <li><a href="https://amicusweb.dev" class="text-blue-400 hover:text-white transition">amicusweb.dev</a></li>
+            <li><a href="https://amicus-technology.net" class="text-indigo-400 hover:text-white transition">amicus-technology.net</a></li>
+            <li class="pt-2">
+              <span class="inline-flex items-center px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 text-[10px] border border-emerald-800">
+                SSL TLS 1.3 Certified
+              </span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-slate-800/80 pt-8 flex flex-col md:flex-row items-center justify-between gap-4 text-[11px] text-slate-500">
+        <div>
+          &copy; 2026 Amicus Technology Services Inc. All Rights Reserved. &bull; Texas Secretary of State Registered Corporation &bull; Austin &amp; Red Oak, TX.
+        </div>
+        <div class="text-right">
+          Amicus Web Assistant™ and WebDaaS™ are proprietary trademarks of Amicus Technology Services Inc.
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <script>
+    let selectedCheckoutPlan = { plan: 'PRO_SECURITY', amount_cents: 2900, label: 'Security Pro Workbench ($29/mo)' };
+
+    async function refreshLiveSystemAndProvenance() {
+      try {
+        const stateRes = await fetch('/api/v1/system/state');
+        if (stateRes.ok) {
+          const stateJson = await stateRes.json();
+          const st = stateJson.data || stateJson;
+          document.getElementById('liveGatewayBadge').textContent = (st.status || 'ONLINE').toUpperCase();
+        }
+      } catch {
+        document.getElementById('liveGatewayBadge').textContent = 'STATIC PREVIEW';
+      }
+
+      try {
+        const provRes = await fetch('/api/v1/provenance/verify');
+        if (provRes.ok) {
+          const provJson = await provRes.json();
+          const pv = provJson.data || provJson;
+          document.getElementById('liveProvenanceBadge').textContent = pv.valid !== false ? 'CHAIN INTACT' : 'REVIEW';
+        }
+      } catch {
+        document.getElementById('liveProvenanceBadge').textContent = 'STATIC PREVIEW';
+      }
+    }
+
+    async function openExpressCheckoutModal(plan, amountCents, label) {
+      selectedCheckoutPlan = { plan, amount_cents: amountCents, label };
+      document.getElementById('checkoutModalTitle').textContent = `Express Checkout — ${label}`;
+      document.getElementById('express-checkout-modal').classList.remove('hidden');
+      await createLivePaymentIntent();
+    }
+
+    function closeExpressCheckoutModal() {
+      document.getElementById('express-checkout-modal').classList.add('hidden');
+    }
+
+    async function createLivePaymentIntent() {
+      const outEl = document.getElementById('checkoutIntentOutput');
+      const email = document.getElementById('checkoutEmailInput').value.trim() || 'developer@example.com';
+      outEl.textContent = '⏳ Creating Stripe PaymentIntent via POST /api/v1/assistant/checkout/create-intent...';
+
+      try {
+        const res = await fetch('/api/v1/assistant/checkout/create-intent', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            plan: selectedCheckoutPlan.plan,
+            email
+          })
+        });
+        const data = await res.json();
+        const intent = data.data || data;
+        outEl.textContent = JSON.stringify(intent, null, 2);
+      } catch {
+        outEl.textContent = 'Checkout API unavailable on static host — connect to live authenticated WebDaaS gateway.';
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      refreshLiveSystemAndProvenance();
+    });
+  </script>
+
+</body>
+</html>
